@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      calc:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+        minimumNumberOfCalls: 10
+        recordExceptions:
+          - java.lang.ArithmeticException
+
+  bulkhead:
+    instances:
+      benchmarkBulkhead:
+        maxConcurrentCalls: 8
+        maxWaitDuration: 0
