@@ -9,3 +9,4 @@ public class OrdinarioConcurrenteApplication {
         SpringApplication.run(OrdinarioConcurrenteApplication.class, args);
     }
 }
+Microsoft.QuickAction.WiFi
